@@ -14,7 +14,7 @@
     "test": "node tests/smoke.mjs"
   },
   "devDependencies": {
-    "@types/three": "0.173",
+    "@types/three": "0.187",
     "playwright-core": "1.65.1",
     "typescript": "7.0",
     "vite": "^8.3.8"
@@ -25,7 +25,7 @@
     "jspdf": "^4.2.1",
     "manifold-3d": "3.5",
     "prettier": "3.5",
-    "three": "0.173",
+    "three": "0.187",
     "twrl": "0.0.6"
   },
   "optionalDependencies": {
