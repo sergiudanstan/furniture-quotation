@@ -55,6 +55,19 @@ const reset = await page.evaluate(() => {
   return { before, changed, after: input.value };
 });
 if (reset.changed === reset.before || reset.after !== reset.before) problems.push(`Defaults button did not restore the slider: ${JSON.stringify(reset)}`);
+// Exercise the second product after the combined geometry-library upgrade.
+const table = page.getByRole("button", { name: "Table", exact: true });
+await table.click();
+await page.waitForFunction(() => document.querySelector(".product-btn.active")?.textContent === "Table");
+await page.waitForTimeout(1000);
+const tableQuote = await page.locator("#quote .quote-total-value").innerText();
+if (!/\d/.test(tableQuote)) problems.push("table quote is missing");
+if (!(await page.locator("#dynamic-controls input").count())) problems.push("table parameter controls are missing");
+try {
+  const [download] = await Promise.all([page.waitForEvent("download", { timeout: 15000 }), page.click(".quote-pdf-btn")]);
+  const bytes = await readFile(await download.path());
+  if (bytes.subarray(0, 5).toString("latin1") !== "%PDF-" || bytes.length < 5000) problems.push("table PDF export is invalid");
+} catch (e) { problems.push(`Table PDF export failed: ${e.message}`); }
 await browser.close();
 server.close();
 
