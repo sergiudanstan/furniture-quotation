@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-24
+
+### Changed
+- Consolidated the reviewed Three.js, Manifold, Vite, Playwright and Prettier upgrades and pinned CI/Pages action updates.
+- Expanded browser verification to include the table configurator and its PDF export.
+- Improved README with a workflow diagram and estimate/manufacturing limitations. Pricing logic and rates unchanged.
+
 ## [0.1.3] - 2026-11-26
 
 ### Added
@@ -39,8 +46,10 @@ First tagged release of the chair and table configurator with live pricing and P
 - jsPDF 2.x to 4.2.1 (2.x had a critical `npm audit` advisory); the PDF export is exercised by the smoke test.
 - Lockfile refreshed with `npm audit fix` (see `package-lock.json`); `npm audit` now reports 0 vulnerabilities.
 
-[Unreleased]: https://github.com/sergiudanstan/furniture-quotation/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/sergiudanstan/furniture-quotation/compare/v0.1.4...HEAD
 [0.1.3]: https://github.com/sergiudanstan/furniture-quotation/releases/tag/v0.1.3
 [0.1.2]: https://github.com/sergiudanstan/furniture-quotation/releases/tag/v0.1.2
 [0.1.1]: https://github.com/sergiudanstan/furniture-quotation/releases/tag/v0.1.1
 [0.1.0]: https://github.com/sergiudanstan/furniture-quotation/releases/tag/v0.1.0
+
+[0.1.4]: https://github.com/sergiudanstan/furniture-quotation/compare/v0.1.3...v0.1.4

@@ -10,7 +10,23 @@ in the browser. It extends [chair-quotation](https://github.com/sergiudanstan/ch
 second product, a table, selectable with the Chair / Table buttons. Geometry is built with Manifold
 WASM, previewed with three.js and downloadable as 3MF, STL or OBJ.
 
-**Live:** https://sergiudanstan.github.io/furniture-quotation/
+**[Launch the configurator](https://sergiudanstan.github.io/furniture-quotation/)** · [Release history](https://github.com/sergiudanstan/furniture-quotation/releases)
+
+> Demonstration configurator with illustrative rates. PDF quotes and model dimensions are estimates for review, not a binding commercial offer or verified manufacturing design.
+
+## Configuration workflow
+
+```mermaid
+flowchart LR
+  A[Choose chair or table] --> B[Set dimensions and materials]
+  B --> C[Manifold geometry]
+  C --> D[Three.js preview]
+  B --> E[Local estimate]
+  E --> F[PDF quotation]
+  C --> G[CAD-format export]
+```
+
+All configuration and pricing operations described here run in the browser. Review the rates and validate geometry, materials and manufacturing constraints before using an exported quote.
 
 **Replaces** (all archived, each with a pointer to this repository): [chair-quotation](https://github.com/sergiudanstan/chair-quotation) 0.1.2, [parametric-chair](https://github.com/sergiudanstan/parametric-chair) 0.1.2, [table-claude](https://github.com/sergiudanstan/table-claude) 0.1.1 and the private CAD-furniture 0.1.1.
 
@@ -49,8 +65,10 @@ It builds with `--base /furniture-quotation/`, the path the site is served from.
 
 ## Development
 
+Use Node.js 24 (the CI target). The minimum supported build-runtime range follows Vite: Node 20.19+ on the 20.x line, or Node 22.12+.
+
 ```bash
-npm ci
+npm ci --ignore-scripts
 npm run dev        # Vite dev server
 npm run build      # tsc type-check + production build into dist/
 npm test           # headless Chrome smoke test of dist/ (run the build first)
